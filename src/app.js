@@ -383,3 +383,24 @@
   };
   $$("[data-chat]").forEach(function (b) { b.addEventListener("click", openChat); });
 })();
+
+/* TOPRENT: приложение на телефон (установка, офлайн) */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var st = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  if (st && /\/prilozhenie\/$/.test(location.pathname)) {
+    root.classList.add("is-app");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-app]"), function (el) { el.textContent = el.getAttribute("data-app"); });
+  }
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+  }
+  var b = document.getElementById("instBtn"), ok = document.getElementById("instOk"), d = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); d = e; if (b) b.hidden = false; });
+  if (b) b.addEventListener("click", function () { if (!d) return; d.prompt(); d.userChoice.then(function () { d = null; b.hidden = true; }); });
+  window.addEventListener("appinstalled", function () {
+    if (b) b.hidden = true; if (ok) ok.hidden = false;
+    if (typeof window.gtag === "function") try { window.gtag("event", "app_installed"); } catch (e) {}
+  });
+})();

@@ -1,12 +1,17 @@
 # TOPRENT — аренда авто без водителя в Астане
 
-> Прокат автомобилей без водителя в Астане (Казахстан): 19 машин от 15 000 ₸ в сутки — эконом, бизнес, внедорожники и премиум. Возраст от 20 лет, стаж от 2 лет, депозит 20 000 ₸ возвращается сразу после возврата авто. Ежедневно 10:00–23:00.
+> Прокат автомобилей без водителя в Астане (Казахстан): 40 машин от 15 000 ₸ в сутки — эконом, бизнес, внедорожники и премиум. Только для личных поездок: не под такси, доставку и перевозки. Возраст от 20 лет, стаж от 2 лет, депозит 20 000 ₸ возвращается сразу после возврата авто. Ежедневно 10:00–23:00.
+
+## Языки сайта
+- Русский: https://www.toprent.kz/
+- English: https://www.toprent.kz/en/
+- Қазақша: https://www.toprent.kz/kz/
+- 中文: https://www.toprent.kz/zh/
 
 ## Контакты
 - Телефон и WhatsApp: +7 708 506 66 62
 - Адрес: г. Астана, ул. Улы Дала, 47/1
 - График: ежедневно 10:00–23:00
-- Сайт: https://www.toprent.kz/
 
 ## Условия аренды
 - Возраст от 20 лет: Арендовать машину можно с 20 лет.
@@ -29,25 +34,25 @@
 - Депозит: 20 000 ₸ вносится вместе с оплатой и возвращается сразу после возврата машины.
 
 ## Автопарк и цены (за сутки)
-- Hyundai Accent 2020 — 15 000 ₸/сутки; седан, эконом: https://www.toprent.kz/avto/hyundai-accent-2020/
-- Hyundai Accent 2021 — 18 000 ₸/сутки; седан, эконом: https://www.toprent.kz/avto/hyundai-accent-2021/
-- Hyundai Elantra 2018 — 18 000 ₸/сутки; седан, эконом: https://www.toprent.kz/avto/hyundai-elantra-2018/
-- Hyundai Creta — 20 000 ₸/сутки; кроссовер, эконом · внедорожники: https://www.toprent.kz/avto/hyundai-creta/
-- Toyota Corolla — 25 000 ₸/сутки; седан, эконом: https://www.toprent.kz/avto/toyota-corolla/
-- Hyundai Elantra 2022 — 25 000 ₸/сутки; седан, эконом: https://www.toprent.kz/avto/hyundai-elantra-2022/
-- Hyundai Tucson 2018 — 28 000 ₸/сутки; кроссовер, внедорожники: https://www.toprent.kz/avto/hyundai-tucson-2018/
-- Toyota Camry 70 2018 — 30 000 ₸/сутки; седан, бизнес: https://www.toprent.kz/avto/toyota-camry-70-2018/
-- Toyota Camry 70 2020 — 30 000 ₸/сутки; седан, бизнес: https://www.toprent.kz/avto/toyota-camry-70-2020/
-- Hyundai Sonata 2021 — 30 000 ₸/сутки; седан, бизнес: https://www.toprent.kz/avto/hyundai-sonata-2021/
-- Hyundai Sonata 2024 — 35 000 ₸/сутки; седан, бизнес: https://www.toprent.kz/avto/hyundai-sonata-2024/
-- Kia K5 2023 — 35 000 ₸/сутки; седан, бизнес: https://www.toprent.kz/avto/kia-k5-2023/
-- Hyundai Tucson 2023 — 35 000 ₸/сутки; кроссовер, внедорожники: https://www.toprent.kz/avto/hyundai-tucson-2023/
-- Lexus ES 250 — 45 000 ₸/сутки; седан, бизнес: https://www.toprent.kz/avto/lexus-es-250/
-- Lexus LX570 2015 — 60 000 ₸/сутки; внедорожник, внедорожники · премиум: https://www.toprent.kz/avto/lexus-lx570-2015/
-- Toyota Land Cruiser 200 2018 — 70 000 ₸/сутки; внедорожник, внедорожники · премиум: https://www.toprent.kz/avto/toyota-land-cruiser-200-2018/
-- Mercedes-Benz G63 AMG — 90 000 ₸/сутки; внедорожник, внедорожники · премиум: https://www.toprent.kz/avto/mercedes-g63/
-- Lexus LX570 2019 — 100 000 ₸/сутки; внедорожник, внедорожники · премиум: https://www.toprent.kz/avto/lexus-lx570-2019/
-- Mercedes-Benz S-Class W222 — 100 000 ₸/сутки; седан, премиум: https://www.toprent.kz/avto/mercedes-s-class-w222/
+- Hyundai Accent 2020 — 15 000 ₸/сутки; седан, эконом: https://www.toprent.kz/avto/hyundai-accent-2020/
+- Hyundai Accent 2021 — 18 000 ₸/сутки; седан, эконом: https://www.toprent.kz/avto/hyundai-accent-2021/
+- Hyundai Elantra 2018 — 18 000 ₸/сутки; седан, эконом: https://www.toprent.kz/avto/hyundai-elantra-2018/
+- Hyundai Creta — 20 000 ₸/сутки; кроссовер, эконом · внедорожники: https://www.toprent.kz/avto/hyundai-creta/
+- Toyota Corolla — 25 000 ₸/сутки; седан, эконом: https://www.toprent.kz/avto/toyota-corolla/
+- Hyundai Elantra 2022 — 25 000 ₸/сутки; седан, эконом: https://www.toprent.kz/avto/hyundai-elantra-2022/
+- Hyundai Tucson 2018 — 28 000 ₸/сутки; кроссовер, внедорожники: https://www.toprent.kz/avto/hyundai-tucson-2018/
+- Toyota Camry 70 2018 — 30 000 ₸/сутки; седан, бизнес: https://www.toprent.kz/avto/toyota-camry-70-2018/
+- Toyota Camry 70 2020 — 30 000 ₸/сутки; седан, бизнес: https://www.toprent.kz/avto/toyota-camry-70-2020/
+- Hyundai Sonata 2021 — 30 000 ₸/сутки; седан, бизнес: https://www.toprent.kz/avto/hyundai-sonata-2021/
+- Hyundai Sonata 2024 — 35 000 ₸/сутки; седан, бизнес: https://www.toprent.kz/avto/hyundai-sonata-2024/
+- Kia K5 2023 — 35 000 ₸/сутки; седан, бизнес: https://www.toprent.kz/avto/kia-k5-2023/
+- Hyundai Tucson 2023 — 35 000 ₸/сутки; кроссовер, внедорожники: https://www.toprent.kz/avto/hyundai-tucson-2023/
+- Lexus ES 250 — 45 000 ₸/сутки; седан, бизнес: https://www.toprent.kz/avto/lexus-es-250/
+- Lexus LX570 2015 — 60 000 ₸/сутки; внедорожник, внедорожники · премиум: https://www.toprent.kz/avto/lexus-lx570-2015/
+- Toyota Land Cruiser 200 2018 — 70 000 ₸/сутки; внедорожник, внедорожники · премиум: https://www.toprent.kz/avto/toyota-land-cruiser-200-2018/
+- Mercedes-Benz G63 AMG — 90 000 ₸/сутки; внедорожник, внедорожники · премиум: https://www.toprent.kz/avto/mercedes-g63/
+- Lexus LX570 2019 — 100 000 ₸/сутки; внедорожник, внедорожники · премиум: https://www.toprent.kz/avto/lexus-lx570-2019/
+- Mercedes-Benz S-Class W222 — 100 000 ₸/сутки; седан, премиум: https://www.toprent.kz/avto/mercedes-s-class-w222/
 
 ## Классы
 - Эконом: https://www.toprent.kz/klass/ekonom/

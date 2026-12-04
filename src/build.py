@@ -11,7 +11,7 @@ from i18n import TR, CHAT_T
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-VER = "2511261"
+VER = "0512262"
 E = html.escape
 CLS = {c["slug"]: c for c in CLASSES}
 nb = lambda n: f"{n:,}".replace(",", " ")
@@ -36,7 +36,7 @@ def T(s):
         if s not in MISSING[L]: MISSING[L].append(s)
         return s
     return t
-ML = ("/avto/", "/klass/", "/ceny/", "/usloviya/", "/kontakty/", "/politika/")
+ML = ("/avto/", "/klass/", "/ceny/", "/usloviya/", "/kontakty/", "/politika/", "/prilozhenie/")
 def ml(p): return p == "/" or p.startswith(ML)          # страница есть на всех языках
 def U(p): return (LANGS[L][0] + p) if ml(p) else p        # ссылка на текущем языке
 def cars_n(n):
@@ -174,7 +174,7 @@ def footer():
     return f'''<footer class="ft"><div class="w">
 <div><a class="logo" href="{U("/")}" aria-label="TOPRENT — {E(T("на главную"))}">{LOGO}</a><p class="fp">{T("Аренда авто без водителя в Астане: эконом, бизнес, внедорожники и премиум. Только для личных поездок.")}</p></div>
 <div><h3>{T("Классы")}</h3>{cls}</div>
-<div><h3>{T("Разделы")}</h3>{nav}{extra}<a href="{U(POLICY)}">{T("Политика конфиденциальности")}</a></div>
+<div><h3>{T("Разделы")}</h3>{nav}{extra}<a href="{U("/prilozhenie/")}">{T("Приложение на телефон")}</a><a href="{U(POLICY)}">{T("Политика конфиденциальности")}</a></div>
 <div><h3>{T("Контакты")}</h3><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><p>{T(ADDRESS)}</p><p>{T("Ежедневно")} {HOURS}</p></div>
 <div class="bt"><span>© {BRAND}, {T(CITY)}</span></div>
 </div></footer>'''
@@ -605,6 +605,25 @@ def build_contacts():
          T("Аренда авто без водителя в Астане: {ph}, WhatsApp, {st}. Ежедневно с 10:00 до 23:00.").format(ph=PHONE_DISPLAY, st=T(STREET)),
          body, "/kontakty/", [crumbs_ld(lcr(cr))])
 
+def build_app():
+    cr = [(T("Главная"), "/"), (T("Приложение"), "/prilozhenie/")]
+    chips = "".join(f'<a href="{U("/klass/" + c["slug"] + "/")}"><b>{T(c["name"])}</b><span>{T("от")} {rub(min(x["price"] for x in CARS if c["slug"] in x["cls"]))}</span></a>' for c in CLASSES)
+    applead = T("{b} — аренда авто без водителя в Астане. Ежедневно {h}.").format(b=BRAND, h=HOURS)
+    inst = f"""<button class="btn c ap-ib" type="button" id="instBtn" hidden>{T("Установить приложение")}</button>
+<p class="ap-ok" id="instOk" hidden>{T("Приложение установлено. Значок TOPRENT появился на главном экране телефона.")}</p>
+<div class="terms"><div class="term"><h3>Android</h3><p>{T("Откройте эту страницу в Chrome и нажмите «Установить приложение». Если кнопки нет, откройте меню браузера (три точки справа вверху) и выберите «Установить приложение» или «Добавить на главный экран».")}</p></div>
+<div class="term"><h3>iPhone</h3><p>{T("Откройте эту страницу в Safari, нажмите «Поделиться» внизу экрана и выберите «На экран Домой», затем «Добавить».")}</p></div>
+<div class="term"><h3>{T("Без магазинов")}</h3><p>{T("Не нужен Play Маркет или App Store. Приложение весит меньше мегабайта, обновляется само и открывается даже при слабом интернете.")}</p></div></div>"""
+    body = f"""<div class="ap-cr">{crumbs(cr)}</div>
+<section class="s pt ap-top"><div class="w"><h1 data-app="TOPRENT">{T("Приложение TOPRENT")}</h1><p class="lead" data-app="{E(applead)}">{T("Аренда авто без водителя с телефона: выберите класс, забронируйте машину или позвоните. Установите, чтобы номер всегда был под рукой.")}</p>
+<div class="act ap-act"><a class="btn c" href="tel:{PHONE_TEL}">{ic("phone")}{T("Позвонить")}</a><a class="btn" href="{wa(hello())}" target="_blank" rel="noopener">{WA_IC}WhatsApp</a></div>
+<p class="ap-lb">{T("Выберите класс")}</p><div class="d-cls ap-cls">{chips}</div></div></section>
+{book()}
+<section class="s lt ap-web"><div class="w"><div class="sh"><div><h2>{T("Установить на телефон")}</h2><p class="lead">{T("Бесплатно, без Play Маркета и App Store.")}</p></div></div>{inst}</div></section>"""
+    page("/prilozhenie/", T("Приложение TOPRENT — аренда авто с телефона | Астана"),
+         T("Бесплатное приложение TOPRENT: выбор машины, бронирование в WhatsApp и звонок в один тап. Установка без Play Маркета и App Store."),
+         body, "", [crumbs_ld(lcr(cr))])
+
 def build_privacy():
     body = f"""{crumbs([(T("Главная"), "/"), (T("Политика конфиденциальности"), POLICY)])}
 <section class="s lt pt"><div class="w prose"><h1>{T("Политика конфиденциальности")}</h1>
@@ -632,8 +651,15 @@ def build_meta():
         return f"{r - (0.1 if b != p else 0):.1f}"
     sm = "".join(f"<url><loc>{SITE_URL}{p}</loc><lastmod>{ARTICLE_DATE}</lastmod><priority>{pri(p)}</priority></url>" for p in SITEMAP)
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding="utf-8")
-    (DIST / "site.webmanifest").write_text(json.dumps({"name": f"{BRAND} — аренда авто в Астане", "short_name": BRAND, "start_url": "/", "display": "standalone", "background_color": "#050506", "theme_color": "#050506",
-        "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False), encoding="utf-8")
+    icons = [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+             {"src": "/assets/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"}, {"src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
+    (DIST / "site.webmanifest").write_text(json.dumps({"id": "/prilozhenie/", "name": f"{BRAND} — аренда авто в Астане", "short_name": BRAND, "lang": "ru", "dir": "ltr",
+        "description": "Аренда авто без водителя в Астане: выбор машины, бронирование в WhatsApp и звонок в один тап.",
+        "start_url": "/prilozhenie/?app=1", "scope": "/", "display": "standalone", "orientation": "portrait",
+        "background_color": "#050506", "theme_color": "#050506", "categories": ["travel", "auto"], "icons": icons,
+        "shortcuts": [{"name": "Автопарк", "short_name": "Автопарк", "url": "/avto/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]},
+                      {"name": "Забронировать", "short_name": "Бронь", "url": "/prilozhenie/#bron", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]}]}, ensure_ascii=False), encoding="utf-8")
+    (DIST / "sw.js").write_text((ROOT / "src" / "sw.js").read_text(encoding="utf-8").replace("__VER__", VER), encoding="utf-8")
     fleet = "\n".join(f"- {c['full']} — {nb(c['price'])} ₸/сутки; {c['body'].lower()}, {cls_names(c).lower()}: {SITE_URL}/avto/{c['slug']}/" for c in sorted(CARS, key=lambda c: c["price"]))
     terms = "\n".join(f"- {h}: {p}" for _, h, p in TERMS) + "\n" + "\n".join(f"- {x}" for x in RULES)
     fac = "\n".join(f"- {h}: {p}" for h, p in PRICE_FACTORS)
@@ -704,7 +730,7 @@ def main():
     for c in CARS:
         c["ph"] = photos(c); got += len(c["ph"])
     for L in LANGS:
-        build_home(); build_park(); build_cars(); build_classes(); build_prices(); build_terms(); build_contacts(); build_privacy(); build_chat_data()
+        build_home(); build_park(); build_cars(); build_classes(); build_prices(); build_terms(); build_contacts(); build_app(); build_privacy(); build_chat_data()
         if L == "ru":
             build_districts(); build_articles(); build_404()
     L = "ru"; build_meta()
