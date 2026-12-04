@@ -1,6 +1,6 @@
 /* TOPRENT: офлайн-режим приложения. Версия кэша = VER из build.py */
 "use strict";
-var VER = "0512262";
+var VER = "0512263";
 var CACHE = "tpr-" + VER;
 var APP = "/prilozhenie/";
 var CORE = [

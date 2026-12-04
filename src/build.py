@@ -11,7 +11,7 @@ from i18n import TR, CHAT_T
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-VER = "0512262"
+VER = "0512263"
 E = html.escape
 CLS = {c["slug"]: c for c in CLASSES}
 nb = lambda n: f"{n:,}".replace(",", " ")
@@ -655,7 +655,7 @@ def build_meta():
              {"src": "/assets/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"}, {"src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
     (DIST / "site.webmanifest").write_text(json.dumps({"id": "/prilozhenie/", "name": f"{BRAND} — аренда авто в Астане", "short_name": BRAND, "lang": "ru", "dir": "ltr",
         "description": "Аренда авто без водителя в Астане: выбор машины, бронирование в WhatsApp и звонок в один тап.",
-        "start_url": "/prilozhenie/?app=1", "scope": "/", "display": "standalone", "orientation": "portrait",
+        "start_url": "/", "scope": "/", "display": "standalone", "orientation": "portrait",
         "background_color": "#050506", "theme_color": "#050506", "categories": ["travel", "auto"], "icons": icons,
         "shortcuts": [{"name": "Автопарк", "short_name": "Автопарк", "url": "/avto/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]},
                       {"name": "Забронировать", "short_name": "Бронь", "url": "/prilozhenie/#bron", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]}]}, ensure_ascii=False), encoding="utf-8")

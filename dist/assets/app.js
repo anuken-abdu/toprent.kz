@@ -391,7 +391,6 @@
   var st = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
   if (st && /\/prilozhenie\/$/.test(location.pathname)) {
     root.classList.add("is-app");
-    Array.prototype.forEach.call(document.querySelectorAll("[data-app]"), function (el) { el.textContent = el.getAttribute("data-app"); });
   }
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
